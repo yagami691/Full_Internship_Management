@@ -1,111 +1,110 @@
 # 🎓 Internship Management - Frontend
 
-Interface utilisateur moderne pour la plateforme de gestion des stages, développée avec React et TypeScript.
+Modern user interface for the internship management platform, developed with React and TypeScript.
 
-## 🚀 Démarrage Rapide
+## 🚀 Quick Start
 
-### Prérequis
+### Prerequisites
 - Node.js 18+
-- pnpm ou yarn
-- Backend API en cours d'exécution sur `http://localhost:8080`
+- pnpm or yarn
+- Backend API running on `http://localhost:8080`
 
-### Installation et Lancement
+### Installation and Launch
 
 ```bash
-# 1. Naviguer vers le dossier frontend
+# 1. Navigate to the frontend folder
 cd "gestion de stage"
 
-# 2. Installer les dépendances
+# 2. Install dependencies
 pnpm install
 
-# 3. Lancer le serveur de développement
+# 3. Start the development server
 npm run dev
 
-# 4. Ouvrir dans le navigateur
-# L'application sera accessible sur http://localhost:5173
+# 4. Open in the browser
+# The application will be accessible at http://localhost:5173
 ```
 
-**Note importante** : Le backend doit être démarré en premier car le frontend communique avec l'API sur le port 8080.
+**Important note**: The backend must be started first because the frontend communicates with the API on port 8080.
 
-## 🛠 Technologies Utilisées
+## 🛠 Technologies Used
 
-- **React 18** - Framework frontend
-- **TypeScript** - Typage statique
-- **Vite** - Build tool et serveur de développement
-- **Tailwind CSS** - Framework CSS utilitaire
-- **Framer Motion** - Animations et transitions
-- **React Router v6** - Routing côté client
-- **Zustand** - Gestion d'état global
-- **Axios** - Client HTTP
-- **React Hook Form** - Gestion des formulaires
+- **React 18** - Frontend framework
+- **TypeScript** - Static typing
+- **Vite** - Build tool and development server
+- **Tailwind CSS** - Utility-first CSS framework
+- **Framer Motion** - Animations and transitions
+- **React Router v6** - Client-side routing
+- **Zustand** - Global state management
+- **Axios** - HTTP client
+- **React Hook Form** - Form management
 
-## 📁 Structure du Projet
+## 📁 Project Structure
 
 ```
 src/
-├── components/           # Composants React
-│   ├── admin/           # Composants administrateur
-│   ├── teacher/         # Composants enseignant
-│   ├── etudiant/        # Composants étudiant
-│   ├── LoginPage.tsx    # Page de connexion
-│   ├── RegisterStepper.tsx # Processus d'inscription
+├── components/           # React components
+│   ├── admin/           # Administrator components
+│   ├── teacher/         # Teacher components
+│   ├── etudiant/        # Student components
+│   ├── LoginPage.tsx    # Login page
+│   ├── RegisterStepper.tsx # Registration process
 │   └── ...
-├── api/                 # Services API
-│   ├── authApi.ts       # Authentification
-│   ├── studentApi.ts    # API étudiants
-│   ├── enterpriseApi.ts # API entreprises
+├── api/                 # API services
+│   ├── authApi.ts       # Authentication
+│   ├── studentApi.ts    # Student API
+│   ├── enterpriseApi.ts # Company API
 │   └── ...
-├── store/               # État global (Zustand)
-│   ├── authStore.ts     # Authentification
-│   ├── registrationStore.ts # Inscription
+├── store/               # Global state (Zustand)
+│   ├── authStore.ts     # Authentication
+│   ├── registrationStore.ts # Registration
 │   └── ...
-├── types/               # Types TypeScript
-│   ├── auth.ts          # Types authentification
-│   ├── student.ts       # Types étudiants
+├── types/               # TypeScript types
+│   ├── auth.ts          # Authentication types
+│   ├── student.ts       # Student types
 │   └── ...
-├── hooks/               # Hooks personnalisés
-├── assets/              # Images et ressources
-└── App.tsx              # Composant racine
+├── hooks/               # Custom hooks
+├── assets/              # Images and resources
+└── App.tsx              # Root component
 ```
 
+## 👥 User Interfaces
 
-## 👥 Interfaces Utilisateur
+### 🔐 Authentication
+- **Login**: Email/password with redirection based on user role
+- **Registration**: 4-step process with OTP verification
+- **Email verification**: 5-digit code with resend option
 
-### 🔐 Authentification
-- **Connexion** : Email/mot de passe avec redirection selon le rôle
-- **Inscription** : Processus en 4 étapes avec vérification OTP
-- **Vérification email** : Code à 5 chiffres avec possibilité de renvoi
+### 👨🎓 Student Interface
+- **Dashboard**: List of approved internship offers
+- **Applications**: Submission with CV and cover letter (PDF)
+- **Profile**: Management of personal information, languages, GitHub/LinkedIn links
+- **Tracking**: Application status (pending, approved, rejected)
 
-### 👨🎓 Interface Étudiant
-- **Dashboard** : Liste des offres de stage approuvées
-- **Candidatures** : Soumission avec CV et lettre de motivation (PDF)
-- **Profil** : Gestion des informations personnelles, langues, liens GitHub/LinkedIn
-- **Suivi** : État des candidatures (en attente, approuvées, rejetées)
+### 🏢 Company Interface
+- **Offer creation**: Complete form with PDF agreement upload
+- **Application management**: Approval/rejection of received applications
+- **Company profile**: Information and logo
+- **Restriction**: Only partner companies can create offers
 
-### 🏢 Interface Entreprise
-- **Création d'offres** : Formulaire complet avec convention PDF
-- **Gestion candidatures** : Validation/rejet des candidatures reçues
-- **Profil entreprise** : Informations et logo
-- **Restriction** : Seules les entreprises partenaires peuvent créer des offres
+### 👨🏫 Teacher Interface
+- **Offer validation**: Approval of offers and agreements
+- **Student tracking**: Department-based management
+- **Statistics**: Internship dashboard
 
-### 👨🏫 Interface Enseignant
-- **Validation offres** : Approbation des offres et conventions
-- **Suivi étudiants** : Gestion par département
-- **Statistiques** : Tableau de bord des stages
+### 🛠 Administrator Interface
+- **Company management**: Approval as partners
+- **Data export**: Excel download of internships
+- **Dashboard**: Global statistics
 
-### 🛠 Interface Administrateur
-- **Gestion entreprises** : Approbation comme partenaires
-- **Export données** : Téléchargement Excel des stages
-- **Tableau de bord** : Statistiques globales
-
-## 🔄 Gestion d'État
+## 🔄 State Management
 
 ### Zustand Stores
-- **authStore** : Authentification et rôles utilisateur
-- **registrationStore** : Processus d'inscription multi-étapes
-- **applicationsStore** : Gestion des candidatures
+- **authStore** : Authentication and user roles
+- **registrationStore** : Multi-step registration process
+- **applicationsStore** : Application management
 
-### Exemple d'utilisation
+### Usage Example
 ```typescript
 import { useAuthStore } from './store/authStore';
 
@@ -114,7 +113,7 @@ const { token, role, login, logout } = useAuthStore();
 
 ## 🌐 API Integration
 
-### Configuration Axios
+### Axios Configuration
 ```typescript
 const api = axios.create({
   baseURL: 'http://localhost:8080',
@@ -124,61 +123,60 @@ const api = axios.create({
 });
 ```
 
-### Authentification
+### Authentication
 ```typescript
 export const login = async (loginData: LoginRequest) => {
   return await api.post('/login', loginData);
 };
 ```
 
-## 🎯 Fonctionnalités Clés
+## 🎯 Key Features
 
-### Système de Rôles
-- Redirection automatique selon le rôle après connexion
-- Protection des routes avec `ProtectedRoute`
-- Interface adaptée par type d'utilisateur
+### Role-Based System
+- Automatic redirection based on role after login
+- Route protection with `ProtectedRoute`
+- Interface adapted to each user type
 
-### Upload de Fichiers
-- Support PDF pour CV, lettres de motivation, conventions
-- Validation côté client (type, taille)
-- Interface drag & drop intuitive
+### File Upload
+- PDF support for CVs, cover letters, and agreements
+- Client-side validation (type, size)
+- Intuitive drag & drop interface
 
 ### Animations
-- Transitions fluides avec Framer Motion
-- Hover effects sur les cartes
-- Animations d'entrée/sortie des modals
+- Smooth transitions with Framer Motion
+- Hover effects on cards
+- Modal entry/exit animations
 
-## 🔧 Scripts Disponibles
+## 🔧 Available Scripts
 
 ```bash
-# Développement
-pnpm run dev          # Serveur de développement
+# Development
+pnpm run dev          # Development server
 
 # Build
-pnpm run build        # Build de production
-pnpm run preview      # Aperçu du build
+pnpm run build        # Production build
+pnpm run preview      # Build preview
 
 # Linting
-pnpm run lint         # Vérification ESLint
+pnpm run lint         # ESLint checking
 ```
 
+## 🐛 Debugging
 
-## 🐛 Débogage
-
-### Outils de développement
+### Development Tools
 - React DevTools
-- Redux DevTools (pour Zustand)
-- Network tab pour les requêtes API
+- Redux DevTools (for Zustand)
+- Network tab for API requests
 
-## 🚀 Déploiement
+## 🚀 Deployment
 
-### Build de production
+### Production Build
 ```bash
 pnpm run build
 ```
 
-Les fichiers sont générés dans le dossier `dist/` et peuvent être servis par n'importe quel serveur web statique.
+The files are generated in the `dist/` folder and can be served by any static web server.
 
 ---
 
-**Version Frontend** : 1.0.0
+**Frontend Version** : 1.0.0
