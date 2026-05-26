@@ -89,4 +89,4 @@ Each part of the project contains its own setup instructions and detailed docume
 - REST API integration
 
 # 👨‍💻 Author
-- Nkounga Moïse & Kengni Doriane
+- Nkounga Moïse(backend) & Kengni Doriane(frontend)
